@@ -127,3 +127,9 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Cảnh có POSTER NGƯỜI MẪU phía sau (u2net coi là người, dính liền vào đầu) → không đặt nền thay ở cảnh đó; dò cắt cảnh bằng chênh khung 54x96 trước khi chọn cửa sổ.
 - Lỗi: flex `gap` đơn vị em tính theo font-size của div cha (16px) → chữ phụ đề dính nhau; dùng px theo cỡ chữ.
 - **Darren góp ý sau khi duyệt (29/11) – áp dụng từ video sau:** nền chèn sau người phải TRONG hơn (nhìn thấy quầy phía sau, ví dụ lớp màu brand opacity ~0.55–0.7 thay vì phủ kín màu đặc); CHỮ KÍNH bỏ viền (không stroke trắng/tối, chỉ giữ lòng kính + tint + vệt sáng).
+
+## Rabanne 1 Million Black – text tinh tế (01/12/2026)
+- Clip Darren đã dựng sẵn trong CapCut (60 s) → chỉ thêm lớp chữ, không cắt. Code `remotion/src/rabanne/Rb.tsx` (comp `Rb`/`RbSafe`), phụ đề `scripts/data_rabanne.py` (lời đã sửa theo kịch bản + timestamp Whisper medium), still `COMP=Rb node stills_rabanne.mjs ...`.
+- Style tối giản: đen–trắng–vàng nhạt #ECCE8C; tiêu đề Noto Serif Display 500 + kicker sans IN HOA giãn chữ + gạch vàng mảnh; dải tối mờ phía trên khi có tiêu đề; thẻ kính tối rgba(14,11,8,.66) viền vàng 1px cho thông tin (mùi hương, check-in, giờ, địa điểm). Phụ đề 1 dòng, viền tối 7px, chỉ vài từ khóa vàng.
+- Darren muốn gửi khung ảnh text cho marketing duyệt TRƯỚC khi xuất: lưới 9 still có nhãn thời gian (PIL). SFX rất ít và nhỏ (2–3 tiếng, volume 0.12–0.18).
+- Darren xác nhận: địa điểm ghi "Rabanne Crescent Mall, Q.7"; quà check-in = vial nước hoa + bánh cookie 1 Million; khung giờ 11:00–12:00 & 17:00–18:00, Thứ 6–CN tháng 12.

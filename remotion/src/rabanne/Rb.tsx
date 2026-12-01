@@ -1,7 +1,7 @@
 // Rabanne 1 Million Black – text tinh tế (01/12/2026)
 // Chữ ít, đen–trắng–vàng nhạt, chỉ nhấn tiêu đề cần thiết; 2 phần cuối: địa điểm Crescent Mall Q7 + 2 khung giờ check-in.
 import React from 'react';
-import {AbsoluteFill, OffthreadVideo, Easing, interpolate, staticFile, useCurrentFrame, delayRender, continueRender} from 'remotion';
+import {AbsoluteFill, OffthreadVideo, Img, Easing, interpolate, staticFile, useCurrentFrame, delayRender, continueRender} from 'remotion';
 import {loadFonts} from '../fonts';
 import SUBS from './subs.json';
 
@@ -139,7 +139,7 @@ export const Rb: React.FC<{safe?: boolean}> = ({safe}) => {
       <TopBlock a={3.5} b={6.0}>
         <Kicker>Chào mừng đến với vũ trụ</Kicker>
         <Hair />
-        <Main size={92}>1 Million</Main>
+        <Img src={staticFile('rabanne/logo_1million_white.png')} style={{width: 560, display: 'block', margin: '6px auto 0', filter: 'drop-shadow(0 2px 6px rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(0,0,0,.35))'}} />
       </TopBlock>
 
       {/* 2. Tên sản phẩm */}

@@ -140,8 +140,9 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Đầu người bắt đầu ~y 430–600 → tiêu đề chỉ 1 dòng serif + kicker; danh sách món dùng chip 1 hàng (không dùng thẻ cao).
 - Whisper: "đoàn đoàn" = Darren, "cái hoài" = cái quầy, "bơ bơ rì" = Burberry, "quay xơm bộ" = quay sương sương.
 
-## Burberry son Satin + mã màu (05/12/2026) – nhiều clip thô DJI, cắt thừa + chữ tối giản
+## Burberry son Brit Shine (ban đầu ghi nhầm Satin) + mã màu (05/12/2026) – nhiều clip thô DJI, cắt thừa + chữ tối giản
 - Ghép 3 clip nói (DJI Mimo 1728x3072@59.94 → chuẩn hoá 1080x1920@30) + 2 B-roll (quầy, kệ son) đè hình khi giọng vẫn chạy. Cắt: `/root/lip/build.py` (K = clip, a, b; zoom xen kẽ 1.0/1.06 che jump cut) → base.mp4 75.8 s. Code `remotion/src/bbson/Bs.tsx` (comp `Bs`/`BsSafe`, dựa trên bbmk), phụ đề `scripts/data_bbson.py`, render `render_bbson.sh`, trộn `scripts/mix_bbson.py`.
 - Bắt câu nói lại: transcribe base đã cắt bằng medium → thấy câu lặp → transcribe riêng 2 nửa đoạn nghi ngờ để xác nhận rồi mới cắt (Whisper chạy cả clip hay gộp mất câu lặp hoặc tự "ảo" lặp). Cửa hàng ồn: ngưỡng năng lượng p95-12..15 dB, cửa sổ 50 ms.
 - Nhòe nhẹ 4 frame + phóng 3.5% quanh mỗi điểm cắt (CUTS) cho mượt. Đoạn mã màu: kicker "Màu 01/02/03" + số serif 112px + mô tả nghiêng + hàng 3 vòng mã (vòng đang nói sáng vàng) – KHÔNG tô màu son giả, vì màu trên màn hình không chuẩn.
 - Whisper: "đại đoàn/đa đoàn/DaoRan" = Darren, "cartoon/cá truyền" = packaging, "Boppery/Taka Zimya" = Burberry/Takashimaya.
+- Darren sửa: dòng son là **Brit Shine** (Whisper nghe thành "Satin"). Sửa nhanh: render lại frame 360–650 rồi ghép bằng trim + concat filter.

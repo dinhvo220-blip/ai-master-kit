@@ -215,7 +215,7 @@ export const Bs: React.FC<{safe?: boolean}> = ({safe}) => {
       <TopBlock a={12.9} b={20.8}>
         <Kicker>Dòng son</Kicker>
         <Hair w={70} />
-        <Main size={84} italic>Satin</Main>
+        <Main size={84} italic>Brit Shine</Main>
         <div style={{height: 12}} />
         <Row items={[[16.3, 'Bán lì'], [17.9, 'Lên màu'], [19.45, 'Che khuyết điểm môi']]} />
       </TopBlock>

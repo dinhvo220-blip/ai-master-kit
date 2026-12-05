@@ -7,7 +7,7 @@ P = [
  [(8,'Trên tay Darren đang cầm'),(5,'một cây *son* nè')],
  [(8,'Hiện tại *son* đang có chương trình'),(6,'giảm *10%* nha mọi người')],
  [(6,'Tất cả *makeup* luôn'),(5,'chứ không riêng son nữa'),(8,'tất cả *makeup* giảm *10%*')],
- [(10,'Ở đây Darren có dòng *Satin*')],
+ [(10,'Ở đây Darren có dòng *Brit Shine*')],
  [(8,'Dòng này là dòng *bán lì*')],
  [(4,'vừa *lên màu*'),(10,'vừa đủ *che khuyết điểm môi* nè')],
  [(8,'Ở đây Darren có một màu'),(7,'cũng rất là *xinh* nè mọi người')],

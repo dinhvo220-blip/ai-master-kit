@@ -133,3 +133,9 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Style tối giản: đen–trắng–vàng nhạt #ECCE8C; tiêu đề Noto Serif Display 500 + kicker sans IN HOA giãn chữ + gạch vàng mảnh; dải tối mờ phía trên khi có tiêu đề; thẻ kính tối rgba(14,11,8,.66) viền vàng 1px cho thông tin (mùi hương, check-in, giờ, địa điểm). Phụ đề 1 dòng, viền tối 7px, chỉ vài từ khóa vàng.
 - Darren muốn gửi khung ảnh text cho marketing duyệt TRƯỚC khi xuất: lưới 9 still có nhãn thời gian (PIL). SFX rất ít và nhỏ (2–3 tiếng, volume 0.12–0.18).
 - Darren xác nhận: địa điểm ghi "Rabanne Crescent Mall, Q.7"; quà check-in = vial nước hoa + bánh cookie 1 Million; khung giờ 11:00–12:00 & 17:00–18:00, Thứ 6–CN tháng 12.
+
+## Burberry Beauty makeup về Takashimaya – tối giản (05/12/2026)
+- Clip Darren đã cắt sẵn (58 s) → chỉ thêm lớp chữ, không cắt, không tách nền. Code `remotion/src/bbmk/Bb.tsx` (comp `Bb`/`BbSafe`, dựa trên Rb.tsx), phụ đề `scripts/data_bbmk.py`, still `node stills_bbmk.mjs ...`, render `render_bbmk.sh` (2 nửa), trộn `scripts/mix_bbmk.py` rồi loudnorm -14.
+- Tường quầy Burberry có chữ BURBERRY trắng sáng ngay dải tiêu đề → dải tối phía trên phải đậm hơn (.72→.62→.30→0 trong 36% chiều cao), kicker 700 28px mới đọc được.
+- Đầu người bắt đầu ~y 430–600 → tiêu đề chỉ 1 dòng serif + kicker; danh sách món dùng chip 1 hàng (không dùng thẻ cao).
+- Whisper: "đoàn đoàn" = Darren, "cái hoài" = cái quầy, "bơ bơ rì" = Burberry, "quay xơm bộ" = quay sương sương.

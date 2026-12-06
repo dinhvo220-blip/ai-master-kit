@@ -146,3 +146,9 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Nhòe nhẹ 4 frame + phóng 3.5% quanh mỗi điểm cắt (CUTS) cho mượt. Đoạn mã màu: kicker "Màu 01/02/03" + số serif 112px + mô tả nghiêng + hàng 3 vòng mã (vòng đang nói sáng vàng) – KHÔNG tô màu son giả, vì màu trên màn hình không chuẩn.
 - Whisper: "đại đoàn/đa đoàn/DaoRan" = Darren, "cartoon/cá truyền" = packaging, "Boppery/Taka Zimya" = Burberry/Takashimaya.
 - Darren sửa: dòng son là **Brit Shine** (Whisper nghe thành "Satin"). Sửa nhanh: render lại frame 360–650 rồi ghép bằng trim + concat filter.
+
+## Burberry Brit Matte Lip Veil – 3 màu 620/93/601 (06/12/2026) – 8 clip DJI, cắt thừa + chữ tối giản
+- Dựa trên bbson. Cắt: `scripts/build_bbveil.py` (R = clip, a, b, 't' nói / 'k' giữ hình; tự bỏ khoảng lặng ≥0.36 s dưới -25 dB, cửa sổ 20 ms, chừa 0.08 s) → pieces.json → seg → concat base (139 s). Code `remotion/src/bbveil/Bv.tsx` (comp `Bv`/`BvSafe`), phụ đề `scripts/data_bbveil.py` (lời viết tay theo mốc NGUỒN, tự ánh xạ sang base qua pieces.json – không cần chạy Whisper lại trên base), render `render_bbveil.sh` (3 phần ~9.5 phút/phần), trộn `scripts/mix_bbveil.py`.
+- Camera theo piece: jump cut trong cùng đoạn đổi zoom 1.0/1.06; đổi đoạn → zoom-blur 7+10 frame. B-roll swatch cổ tay (clip không lời) đè hình khi giọng nói về đầu bông / màu ở giữa.
+- Tên sản phẩm "Brit Matte / Veil" serif lớn: letterSpacing 0.32→0.02em + vệt sáng mask quét.
+- Whisper: VAD bỏ sót cả đoạn nói nhỏ khi đang quẹt son → chạy lại từng khúc 3–7 s không VAD; "Biony/Bionny" = Peony, "Ritish Rose" = British Rose, "Bridge Matte" = Brit Matte. Câu lặp ("Tiếp đến là một màu Darren rất thích…" nói 2 lần) bị Whisper gộp thành 1 từ dài 4 s → dấu hiệu cần tách khúc kiểm tra.

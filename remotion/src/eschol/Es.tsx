@@ -178,13 +178,12 @@ const Row: React.FC<{items: [number, string][]; size?: number}> = ({items, size 
 const GA = 46.95, GB = 62.25;
 const BlurBG: React.FC = () => {
   const f = useCurrentFrame();
-  const p = Math.min(interpolate(f, [S(GA) - 2, S(GA) + 10], [0, 1], {...cl, easing: EIN}), interpolate(f, [S(GB) - 10, S(GB) + 2], [1, 0], {...cl, easing: EOUT}));
+  const p = Math.min(interpolate(f, [S(GA) - 2, S(GA) + 10], [0, 1], {...cl, easing: EIN}), interpolate(f, [S(62.27), S(62.27) + 6], [1, 0], {...cl, easing: EOUT}));
   if (p <= 0) return null;
   return (
     <AbsoluteFill style={{opacity: p}}>
-      <AbsoluteFill style={{filter: 'blur(30px) brightness(.42) saturate(1.15)', transform: 'scale(1.12)'}}>
-        <OffthreadVideo src={staticFile('eschol/src.mp4')} muted />
-      </AbsoluteFill>
+      {/* nền mờ tối render sẵn bằng ffmpeg (bg_blur.mp4 bắt đầu ở 46.6 s) – CSS blur lớn làm Chrome lỗi khung hình (nhân ô) */}
+      <Sequence from={S(46.6)}><OffthreadVideo src={staticFile('eschol/bg_blur.mp4')} muted /></Sequence>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 40% 38%, rgba(120,60,30,.22) 0%, rgba(0,0,0,.35) 70%)'}} />
     </AbsoluteFill>
   );
@@ -196,7 +195,7 @@ const Bokeh: React.FC<{a: number; b: number}> = ({a, b}) => {
   if (p <= 0) return null;
   const pts = Array.from({length: 16}, (_, i) => ({x: random(`bx${i}`) * 1080, y: random(`by${i}`) * 1300 + 150, r: 6 + random(`br${i}`) * 18, s: 0.3 + random(`bs${i}`) * 0.7}));
   return (
-    <AbsoluteFill style={{opacity: p * 0.55, mixBlendMode: 'screen'}}>
+    <AbsoluteFill style={{opacity: p * 0.5}}>
       {pts.map((q, i) => {
         const y = q.y - ((f * q.s) % 300); const tw = 0.5 + 0.5 * Math.sin(f / 14 + i);
         return <div key={i} style={{position: 'absolute', left: q.x, top: y, width: q.r * 2, height: q.r * 2, borderRadius: '50%', background: `radial-gradient(circle, rgba(255,214,150,${0.55 * tw}) 0%, rgba(255,214,150,0) 70%)`}} />;
@@ -209,14 +208,15 @@ type Enter = 'zoom' | 'push' | 'rise';
 const GiftCard: React.FC<{a: number; b: number; enter: Enter; exit: Enter; n: string; date: string; title: React.ReactNode; sub: string; img: React.ReactNode}> = ({a, b, enter, exit, n, date, title, sub, img}) => {
   const f = useCurrentFrame();
   const A = S(a), B = S(b);
-  if (f < A - 1 || f > B + 14) return null;
-  const pi = interpolate(f, [A, A + 16], [0, 1], {...cl, easing: EIN});
-  const po = interpolate(f, [B - 4, B + 12], [0, 1], {...cl, easing: Easing.bezier(0.55, 0, 0.75, 0.2)});
+  if (f < A - 5 || f > B + 15) return null;
+  const IO = Easing.bezier(0.65, 0, 0.35, 1);
+  const pi = enter === 'push' ? interpolate(f, [A - 4, A + 14], [0, 1], {...cl, easing: IO}) : interpolate(f, [A, A + 16], [0, 1], {...cl, easing: EIN});
+  const po = exit === 'push' ? interpolate(f, [B - 4, B + 14], [0, 1], {...cl, easing: IO}) : interpolate(f, [B - 4, B + 12], [0, 1], {...cl, easing: Easing.bezier(0.55, 0, 0.75, 0.2)});
   let tx = 0, ty = 0, sc = 1, blur = 0, op = 1;
   if (enter === 'zoom') { sc *= 0.88 + 0.12 * pi; blur += (1 - pi) * 18; op *= pi; }
-  if (enter === 'push') { tx += (1 - pi) * 900; blur += (1 - pi) * 10; }
+  if (enter === 'push') { tx += (1 - pi) * 1080; }
   if (enter === 'rise') { ty += (1 - pi) * 220; op *= pi; blur += (1 - pi) * 12; }
-  if (exit === 'push') { tx -= po * 900; blur += po * 10; }
+  if (exit === 'push') { tx -= po * 1080; }
   if (exit === 'rise') { ty -= po * 160; op *= 1 - po; blur += po * 12; }
   if (exit === 'zoom') { sc *= 1 + po * 0.08; op *= 1 - po; blur += po * 14; }
   const kb = interpolate(f, [A, B], [1, 1.07], cl);
@@ -344,10 +344,10 @@ export const Es: React.FC<{safe?: boolean}> = ({safe}) => {
       <GiftCard a={47.0} b={52.75} enter="zoom" exit="push" n="01" date="15 – 24.12"
         title={<>Check-in nhận <i style={{fontWeight: 400}}>quả châu</i></>} sub="kèm ảnh in cá nhân siêu xinh"
         img={<Photo src="eschol/ornament.jpg" pos="50% 55%" />} />
-      <GiftCard a={52.8} b={57.05} enter="push" exit="rise" n="02" date="15 – 20.12"
+      <GiftCard a={52.75} b={57.05} enter="push" exit="rise" n="02" date="15 – 20.12"
         title={<>Hoá đơn từ <i style={{fontWeight: 400}}>6 triệu</i></>} sub="tặng 1 cây thông mini"
         img={<><Photo src="eschol/tree1.jpg" pos="50% 45%" /><div style={{position: 'absolute', right: 18, bottom: 18, width: 170, height: 210, borderRadius: 18, overflow: 'hidden', border: '1.5px solid rgba(233,207,158,.8)', transform: 'rotate(4deg)', boxShadow: '0 10px 24px rgba(0,0,0,.35)'}}><Photo src="eschol/tree2.jpg" pos="50% 40%" /></div></>} />
-      <GiftCard a={57.1} b={62.2} enter="rise" exit="zoom" n="03" date="25 – 27.12"
+      <GiftCard a={57.1} b={61.8} enter="rise" exit="zoom" n="03" date="25 – 27.12"
         title={<>Vẽ custom <i style={{fontWeight: 400}}>lên chai</i></>} sub="dành riêng cho chai nước hoa của bạn"
         img={<><Photo src="eschol/colonia.jpg" pos="50% 60%" /><Brush a={57.1} /><div style={{position: 'absolute', right: 22, bottom: 12, fontFamily: SANS, fontSize: 18, color: 'rgba(255,255,255,.75)', textShadow: SH}}>Hình minh hoạ</div></>} />
 

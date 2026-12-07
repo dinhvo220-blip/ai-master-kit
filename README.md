@@ -152,3 +152,9 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Camera theo piece: jump cut trong cùng đoạn đổi zoom 1.0/1.06; đổi đoạn → zoom-blur 7+10 frame. B-roll swatch cổ tay (clip không lời) đè hình khi giọng nói về đầu bông / màu ở giữa.
 - Tên sản phẩm "Brit Matte / Veil" serif lớn: letterSpacing 0.32→0.02em + vệt sáng mask quét.
 - Whisper: VAD bỏ sót cả đoạn nói nhỏ khi đang quẹt son → chạy lại từng khúc 3–7 s không VAD; "Biony/Bionny" = Peony, "Ritish Rose" = British Rose, "Bridge Matte" = Brit Matte. Câu lặp ("Tiếp đến là một màu Darren rất thích…" nói 2 lần) bị Whisper gộp thành 1 từ dài 4 s → dấu hiệu cần tách khúc kiểm tra.
+
+## escentials Holiday – My Top Xmas Scent (07/12/2026)
+- Clip Darren đã dựng sẵn trong CapCut (72.6 s, có nhạc) → chỉ thêm chữ + đoạn quà tặng. Code `remotion/src/eschol/Es.tsx` (comp `Es`/`EsSafe`), phụ đề `scripts/data_eschol.py`, render `render_eschol.sh`, trộn `scripts/mix_eschol.py`.
+- Chữ đổi đa dạng: `Smear`/`SmearSwap` (nhòe ngang SVG, chồng 3 frame, trôi đổi chiều), `MaskUp` (trồi qua mép che), `Track` (kicker giãn chữ), chip lần lượt theo lời.
+- Đoạn Darren không nhìn camera (đọc chương trình 47–62 s): nền = chính video blur 30 + tối .42 + bokeh vàng; 3 thẻ quà (kicker "Quà tặng 0x/03", ngày serif 96, ảnh 560x610 bo 30 có vệt sáng lướt, tiêu đề + mô tả) – chuyển zoom → push ngang → rise. Ảnh "vẽ custom" dùng ảnh chai minh hoạ + nét cọ vàng vẽ dần + nhãn "Hình minh hoạ".
+- Whisper: "Bawstray of the Lady của Faridman" = Portrait of a Lady của Frédéric Malle, "Amor Ash Dry Dance" = Amouage Guidance, "SSO" = escentials, "Trần Trợ Tây Cà Xinh Gia" = tầng trệt Takashimaya, "trái trâu gián" = quả châu Giáng Sinh.

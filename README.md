@@ -168,3 +168,9 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Đoạn đánh son (15.8–18.95 s): nền mờ render sẵn bằng ffmpeg (`blurwin.mp4`, scale 270 + gblur 7), người giữ nét = matte u2net_human_seg (webp RGBA từng frame), ảnh cây son tách nền isnet đặt BÊN TRÁI cạnh tay (đặt giữa thì che miệng/mũi), có vệt sáng lướt.
 - Whisper: "dòng shine" = Brit Shine, "môi nan" = môi nam, "so nâng" = son này (chưa chắc), "tranh tay nhanh thủ" = nhanh tay.
 - v2 (Darren 09/12): dời TẤT CẢ chữ + phụ đề lên vùng trần phía trên đầu (khối neo top 258, phụ đề top 468, lớp tối mềm 0→34% chiều cao để chữ trắng đọc được trên trần sáng) – trùm lên tóc được, không xuống trán. Đoạn lấy tay đánh môi → PHỦ KÍN bằng màn cây son lớn giữa màn trên nền video mờ (không giữ người).
+
+## Acqua di Parma nến Holiday – pop-up escentials Takashimaya (09/12/2026)
+- Code `remotion/src/adp/Ad.tsx` (comp `Ad`/`AdSafe`, dựa trên bbbrit), phụ đề `src/adp/subs.json`, still `stills_adp.mjs`, trộn `scripts/mix_adp.py`. 1 clip 65 s, không cắt.
+- Chữ + phụ đề ở vùng trần trên đầu (theo feedback Brit Shine v2), căn giữa x=540. Phụ đề tách ≤ ~32 ký tự/dòng (dòng dài tự thu nhỏ chữ → khó đọc).
+- Bảng NỐT HƯƠNG (Darren yêu cầu): kicker + tên mùi serif + 3 dòng "ĐẦU/GIỮA/CUỐI" (nhãn sans vàng nhỏ + nốt serif nghiêng), hiện lần lượt 0.45 s/dòng; trong lúc có bảng, phụ đề dời xuống top 582 (mảng LOW).
+- Whisper: "đào đoàn" = Darren, "Pupu Esenso" = pop-up escentials, "tác thử" = test thử, "vụt mon" (đoạn Torrone) = chưa chắc.

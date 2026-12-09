@@ -160,3 +160,10 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Whisper: "Bawstray of the Lady của Faridman" = Portrait of a Lady của Frédéric Malle, "Amor Ash Dry Dance" = Amouage Guidance, "SSO" = escentials, "Trần Trợ Tây Cà Xinh Gia" = tầng trệt Takashimaya, "trái trâu gián" = quả châu Giáng Sinh.
 - v2 (Darren chê đoạn chèn ảnh giật): (1) CSS `blur(30px)` trên lớp video full màn hình làm Chrome xuất KHUNG LỖI (ảnh bị nhân thành nhiều dải ngang) → nền mờ render sẵn bằng ffmpeg `scale 270 + gblur 7 + scale lên + tối màu` (`public/eschol/bg_blur.mp4`), bỏ mixBlendMode. (2) Push thẻ 1→2 dùng CÙNG easing inOut và cùng khung 18 frame cho thẻ ra/vào, dịch 1080px, không blur. (3) Thẻ cuối tắt hẳn trước khi nền mờ tan, nền tan đúng sau điểm cắt cảnh 62.27 s.
 - Kiểm lỗi sau render: quét khung lẻ khác cả khung trước lẫn sau (diff >6, hai khung kề giống nhau <2.5) → render `remotion still` đúng khung đó rồi đè bằng `overlay=enable='eq(n,N)'`. Khi ghép phần render lại phải tính đúng số frame từng file (es_a chỉ tới 1088!).
+
+## Burberry Brit Shine 604 (09/12/2026) – 1 clip DJI 43 s + B-roll quầy
+- Code `remotion/src/bbbrit/Br.tsx` (comp `Br`/`BrSafe`, dựa trên bbveil), phụ đề viết tay `src/bbbrit/subs.json`, still `stills_bbbrit.mjs`, trộn `scripts/mix_bbbrit.py`. Không cắt (nói liền), chỉ trim đuôi 42.93 s.
+- **Darren 09/12: CĂN GIỮA THẬT** – tâm chữ x=540 (vùng chữ left 190, width 700, đối xứng; mép phải vẫn ≤890). Không dùng tâm 480 nữa (bị chê "căn lệch").
+- **KHÔNG CHE MẶT:** clip DJI cầm tay cận, cằm xuống tới y≈1100 → mọi chữ ở dải dưới: khối thông tin neo đáy y=1462, phụ đề top 1474. Kiểm bằng still scale 1. Haar trên clip này cho hộp sai (bắt nhầm tay) → tin still hơn.
+- Đoạn đánh son (15.8–18.95 s): nền mờ render sẵn bằng ffmpeg (`blurwin.mp4`, scale 270 + gblur 7), người giữ nét = matte u2net_human_seg (webp RGBA từng frame), ảnh cây son tách nền isnet đặt BÊN TRÁI cạnh tay (đặt giữa thì che miệng/mũi), có vệt sáng lướt.
+- Whisper: "dòng shine" = Brit Shine, "môi nan" = môi nam, "so nâng" = son này (chưa chắc), "tranh tay nhanh thủ" = nhanh tay.

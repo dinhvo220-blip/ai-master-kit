@@ -86,7 +86,7 @@ const LowBlock: React.FC<{a: number; b: number; children: React.ReactNode}> = ({
   if (f < S(a) - 2 || f > S(b) + 2) return null;
   const v = vis(f, S(a), S(b));
   return (
-    <div style={{position: 'absolute', left: CX, width: CW, bottom: 1920 - 1462, display: 'flex', flexDirection: 'column', alignItems: 'center', ...v}}>{children}</div>
+    <div style={{position: 'absolute', left: CX, width: CW, top: 258, display: 'flex', flexDirection: 'column', alignItems: 'center', ...v}}>{children}</div>
   );
 };
 
@@ -121,7 +121,7 @@ const Subs: React.FC = () => {
         const len = s.t.replace(/\*/g, '').length;
         const fs = Math.min(46, Math.floor(CW / (0.56 * len)));
         return (
-          <div key={i} style={{position: 'absolute', left: CX, width: CW, top: 1474, textAlign: 'center', opacity: p, transform: `translateY(${(1 - pi) * 8}px)`, filter: `blur(${(1 - p) * 5}px)`,
+          <div key={i} style={{position: 'absolute', left: CX, width: CW, top: 468, textAlign: 'center', opacity: p, transform: `translateY(${(1 - pi) * 8}px)`, filter: `blur(${(1 - p) * 5}px)`,
             fontFamily: SANS, fontWeight: 600, fontSize: fs, color: '#fff', whiteSpace: 'nowrap',
             WebkitTextStroke: '7px rgba(10,8,6,.55)', paintOrder: 'stroke fill', textShadow: '0 2px 14px rgba(0,0,0,.45)'}}>
             {renderRich(s.t)}
@@ -139,21 +139,22 @@ const LipInsert: React.FC = () => {
   const A = S(INS.a), B = S(INS.b);
   if (f < A - 1 || f > B + 1) return null;
   const p = Math.min(interpolate(f, [A, A + 9], [0, 1], {...cl, easing: EIN}), interpolate(f, [B - 9, B], [1, 0], {...cl, easing: EOUT}));
-  const idx = Math.min(572, Math.max(468, f));
-  const rise = interpolate(f, [A + 3, A + 18], [60, 0], {...cl, easing: EIN});
+  const rise = interpolate(f, [A + 3, A + 18], [70, 0], {...cl, easing: EIN});
   const pop = interpolate(f, [A + 3, A + 15], [0, 1], cl);
-  const sweep = interpolate(f, [A + 14, A + 36], [-40, 140], cl);
-  const flo = Math.sin((f - A) / 14) * 5;
+  const sweep = interpolate(f, [A + 14, A + 40], [-40, 140], cl);
+  const z = interpolate(f, [A, B], [1, 1.05]);
+  const W = 390;
   return (
     <>
+      {/* phủ kín đoạn đánh môi: nền mờ của chính video, tối nhẹ + quầng kem sau cây son */}
       <AbsoluteFill style={{opacity: p}}>
         <Sequence from={INS.src0} layout="none">
-          <OffthreadVideo src={staticFile('bbbrit/blurwin.mp4')} muted style={{width: 1080, height: 1920}} />
+          <OffthreadVideo src={staticFile('bbbrit/blurwin.mp4')} muted style={{width: 1080, height: 1920, transform: 'scale(1.15)'}} />
         </Sequence>
-        <Img src={staticFile(`bbbrit/person/${String(idx).padStart(4, '0')}.webp`)} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920}} />
+        <AbsoluteFill style={{background: 'radial-gradient(ellipse 46% 30% at 50% 56%, rgba(251,240,222,.55) 0%, rgba(251,240,222,0) 70%), rgba(20,14,10,.28)'}} />
       </AbsoluteFill>
-      <div style={{position: 'absolute', left: 92, top: 1040 + rise + flo, width: 205, opacity: Math.min(p, pop), filter: `drop-shadow(0 18px 26px rgba(0,0,0,.45)) blur(${(1 - pop) * 6}px)`}}>
-        <Img src={staticFile('bbbrit/lip.png')} style={{width: 205, display: 'block'}} />
+      <div style={{position: 'absolute', left: 540 - W / 2, top: 680 + rise, width: W, opacity: Math.min(p, pop), transform: `scale(${z})`, filter: `drop-shadow(0 26px 34px rgba(0,0,0,.45)) blur(${(1 - pop) * 6}px)`}}>
+        <Img src={staticFile('bbbrit/lip.png')} style={{width: W, display: 'block'}} />
         <div style={{position: 'absolute', inset: 0, WebkitMaskImage: `url(${staticFile('bbbrit/lip.png')})`, WebkitMaskSize: '100% 100%',
           background: `linear-gradient(110deg, transparent ${sweep - 14}%, rgba(255,255,255,.55) ${sweep}%, transparent ${sweep + 14}%)`, mixBlendMode: 'screen'}} />
       </div>
@@ -184,19 +185,26 @@ export const Br: React.FC<{safe?: boolean}> = ({safe}) => {
       <LipInsert />
       <Broll src="bbbrit/broll.mp4" a={38.55} b={41.6} />
       {/* nền tối mềm ở đáy cho chữ dễ đọc (không chạm vùng mặt) */}
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 58%, rgba(0,0,0,.30) 72%, rgba(0,0,0,.42) 100%)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(12,9,6,.62) 0%, rgba(12,9,6,.55) 16%, rgba(12,9,6,.28) 26%, rgba(12,9,6,0) 34%)'}} />
 
       <LowBlock a={1.9} b={7.15}>
         <Kicker>Son Burberry Beauty</Kicker>
-        <Hair />
+        <div style={{height: 6}} />
         <Hero a={2.2} />
-        <div style={{height: 60, marginTop: 6}}><Reveal at={5.82}><Chip>Màu 604</Chip></Reveal></div>
       </LowBlock>
 
       <LowBlock a={12.2} b={15.65}>
         <Kicker>Hợp cả môi nam</Kicker>
-        <Hair />
+        <div style={{height: 6}} />
         <Main size={78} italic>tự nhiên</Main>
+      </LowBlock>
+
+      <LowBlock a={15.85} b={18.9}>
+        <Kicker>Màu đang thoa</Kicker>
+        <div style={{height: 6}} />
+        <div style={{display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 20}}>
+          <Main size={84}>Brit</Main><Main size={84} italic color="#F3DDB0">Shine</Main><Main size={84}>604</Main>
+        </div>
       </LowBlock>
 
       <LowBlock a={19.1} b={24.65}>
@@ -207,7 +215,7 @@ export const Br: React.FC<{safe?: boolean}> = ({safe}) => {
 
       <LowBlock a={26.0} b={30.45}>
         <Swap h={30} items={[[26.0, 28.4, <Kicker>Ra store đọc mã</Kicker>], [28.4, 1e9, <Kicker>Thử ngay tại store</Kicker>]]} />
-        <Hair />
+        <div style={{height: 6}} />
         <div style={{display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 20}}>
           <Main size={100}>604</Main>
           <Main size={50} italic color="#F3DDB0">Brit Shine</Main>
@@ -216,18 +224,18 @@ export const Br: React.FC<{safe?: boolean}> = ({safe}) => {
 
       <LowBlock a={30.5} b={38.5}>
         <Swap h={30} items={[[30.5, 32.5, <Kicker>Son Brit Shine</Kicker>], [32.5, 36.3, <Kicker>Toàn bộ Burberry · Takashimaya</Kicker>], [36.3, 1e9, <Kicker>Đến hết tháng này</Kicker>]]} />
-        <Hair />
+        <div style={{height: 6}} />
         <Main size={100}>−10<span style={{fontSize: 66}}>%</span></Main>
       </LowBlock>
 
       <LowBlock a={38.65} b={40.6}>
         <Kicker>Hẹn gặp bạn tại</Kicker>
-        <Hair />
+        <div style={{height: 10}} />
         <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Pin /><Main size={58}>Burberry Takashimaya</Main></div>
       </LowBlock>
       <LowBlock a={40.62} b={42.93}>
         <Kicker>Số lượng có hạn</Kicker>
-        <Hair />
+        <div style={{height: 6}} />
         <Main size={70} italic>nhanh tay nhé</Main>
       </LowBlock>
 

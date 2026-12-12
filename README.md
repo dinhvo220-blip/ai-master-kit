@@ -174,3 +174,11 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Chữ + phụ đề ở vùng trần trên đầu (theo feedback Brit Shine v2), căn giữa x=540. Phụ đề tách ≤ ~32 ký tự/dòng (dòng dài tự thu nhỏ chữ → khó đọc).
 - Bảng NỐT HƯƠNG (Darren yêu cầu): kicker + tên mùi serif + 3 dòng "ĐẦU/GIỮA/CUỐI" (nhãn sans vàng nhỏ + nốt serif nghiêng), hiện lần lượt 0.45 s/dòng; trong lúc có bảng, phụ đề dời xuống top 582 (mảng LOW).
 - Whisper: "đào đoàn" = Darren, "Pupu Esenso" = pop-up escentials, "tác thử" = test thử, "vụt mon" (đoạn Torrone) = chưa chắc.
+
+## Burberry Beauty má hồng – chữ sau người + chèn ảnh (12/12/2026)
+- 1 clip 65 s (iPhone HEVC), không cắt. Code `remotion/src/bblush/Bl.tsx` (comp `Bl`/`BlSafe`), phụ đề viết tay `src/bblush/subs.json`, đỉnh tóc mỗi 0.5 s `src/bblush/head.json` (đỉnh mask u2net trong cột mặt Haar, giới hạn từ y_mặt−0.6h, median 5), still `stills_bblush.mjs`, render `render_bblush.sh`, trộn `scripts/mix_bblush.py`.
+- Matte: u2net 15 fps cả clip (~0.6 s/mask) + `scripts/isn_bblush.py` isnet chỉ ở cửa sổ nền thay (frame chẵn, ~2.4 s/frame) → `scripts/person_bblush.py` (webm alpha chỉ trong cửa sổ chữ lớn, ngoài cửa sổ alpha 0).
+- Bố cục: Darren cầm palette sát camera, đầu ở y 320–460 → MỘT thứ ở dải trên tại 1 thời điểm: phụ đề top 262 HOẶC khối chữ lớn (kicker giãn chữ + serif Noto Serif Display) đặt mép dưới chồng tóc ~45 px, tự co chữ nếu đầu cao. Khi palette che dải trên → chữ lớn chuyển ra TRƯỚC người (`front: true`), vì isnet giữ palette làm chữ sau bị che mất.
+- Nền thay trong suốt (nâu mật ong .62–.8 + hàng chữ viền mờ + bụi sáng), iris mở từ đầu, chỉ nửa trên (mask tắt dần 860→1240 px).
+- Chèn ảnh: nền = chính video mờ (`blur.mp4` ffmpeg scale 270 + gblur 7) + thẻ ảnh bo 30, Ken Burns, vệt sáng; chú thích chấm + đường mảnh vẽ dần + chip; ảnh 1 có nét "tạo khối" vẽ dần trên gò má + quầng ửng hồng; ảnh 2 thoát bằng zoom-through. Phụ đề dời xuống top 1282 trong lúc chèn.
+- Whisper: "các 3 các truyền hợp" = cái packaging hộp, "má hồng khói" = má hồng khối, "ton nút" = tone nude, "bài ca ching" = packaging, "áo tròn chain cut" = áo trench coat, "mặt ẩn hồng" = ửng hồng.

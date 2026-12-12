@@ -68,12 +68,12 @@ const FEAT: Feat[] = [
   {a: 30.2, b: 31.32, kick: 'Mix thêm', word: 'màu đậm', len: 7, anim: 'track'},
   {a: 35.25, b: 36.24, kick: 'Má lên màu', word: 'tươi', len: 4, italic: true, color: HONEY, anim: 'letters', bg: true},
   {a: 36.5, b: 37.86, kick: 'Không bị', word: 'trầm', len: 4, anim: 'smear', strike: 36.95, front: true},
-  {a: 41.9, b: 44.0, kick: 'Đặc biệt', word: 'má hồng khối', len: 12, italic: true, anim: 'letters', bg: true},
+  {a: 41.9, b: 44.0, kick: 'Đặc biệt', word: 'má hồng khối', len: 12, italic: true, anim: 'letters', bg: true, front: true},
   {a: 51.85, b: 53.2, kick: 'Thích tông', word: 'cam', len: 3, italic: true, color: '#F2B58A', anim: 'smear', dir: 1, front: true},
   {a: 53.2, b: 54.62, kick: 'Chọn màu', word: 'cam · hồng', len: 10, italic: true, color: '#F3B9B4', anim: 'smear', dir: -1, front: true},
   {a: 54.9, b: 57.0, kick: 'Burberry làm', word: 'packaging', len: 9, italic: true, anim: 'track', bg: true},
   {a: 61.0, b: 62.72, kick: 'Vân check', word: 'trên hộp má', len: 11, italic: true, color: HONEY, anim: 'letters'},
-  {a: 63.15, b: 65.17, kick: 'Burberry Beauty · Takashimaya', word: 'rất là xinh', len: 11, italic: true, anim: 'smear', dir: 1},
+  {a: 63.15, b: 65.17, kick: 'Burberry Beauty · Takashimaya', word: 'rất là xinh', len: 11, italic: true, anim: 'smear', dir: 1, front: true},
 ];
 const featAt = (t: number) => FEAT.some((x) => t >= x.a - 0.12 && t <= x.b + 0.1);
 

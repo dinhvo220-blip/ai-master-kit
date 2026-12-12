@@ -1,4 +1,5 @@
 // Burberry Beauty má hồng (12/12/2026) – 1 clip 65 s, không cắt.
+// v2 (Darren 12/12): từ 35 s trở đi matte lỗi quanh palette → bỏ nền thay, mọi chữ lớn ra TRƯỚC người.
 // Chữ chính nằm SAU người (matte) ở vùng trần trên đầu, nền thay trong suốt (iris từ đầu) ở vài điểm nhấn,
 // phụ đề 1 dòng trên đầu (ẩn khi có chữ lớn), chèn ảnh 1 (má hồng khối) + ảnh 2 (vân check / trench coat).
 import React from 'react';
@@ -66,13 +67,13 @@ const FEAT: Feat[] = [
   {a: 22.1, b: 23.28, kick: 'Một tone', word: 'nude', len: 4, italic: true, color: HONEY, anim: 'letters', front: true},
   {a: 26.75, b: 28.22, kick: 'Má hồng khối', word: 'vô shape', len: 8, italic: true, anim: 'smear', dir: -1},
   {a: 30.2, b: 31.32, kick: 'Mix thêm', word: 'màu đậm', len: 7, anim: 'track'},
-  {a: 35.25, b: 36.24, kick: 'Má lên màu', word: 'tươi', len: 4, italic: true, color: HONEY, anim: 'letters', bg: true},
+  {a: 35.25, b: 36.24, kick: 'Má lên màu', word: 'tươi', len: 4, italic: true, color: HONEY, anim: 'letters', front: true},
   {a: 36.5, b: 37.86, kick: 'Không bị', word: 'trầm', len: 4, anim: 'smear', strike: 36.95, front: true},
-  {a: 41.9, b: 44.0, kick: 'Đặc biệt', word: 'má hồng khối', len: 12, italic: true, anim: 'letters', bg: true, front: true},
+  {a: 41.9, b: 44.0, kick: 'Đặc biệt', word: 'má hồng khối', len: 12, italic: true, anim: 'letters', front: true},
   {a: 51.85, b: 53.2, kick: 'Thích tông', word: 'cam', len: 3, italic: true, color: '#F2B58A', anim: 'smear', dir: 1, front: true},
   {a: 53.2, b: 54.62, kick: 'Chọn màu', word: 'cam · hồng', len: 10, italic: true, color: '#F3B9B4', anim: 'smear', dir: -1, front: true},
-  {a: 54.9, b: 57.0, kick: 'Burberry làm', word: 'packaging', len: 9, italic: true, anim: 'track', bg: true},
-  {a: 61.0, b: 62.72, kick: 'Vân check', word: 'trên hộp má', len: 11, italic: true, color: HONEY, anim: 'letters'},
+  {a: 54.9, b: 57.0, kick: 'Burberry làm', word: 'packaging', len: 9, italic: true, anim: 'track', front: true},
+  {a: 61.0, b: 62.72, kick: 'Vân check', word: 'trên hộp má', len: 11, italic: true, color: HONEY, anim: 'letters', front: true},
   {a: 63.15, b: 65.17, kick: 'Burberry Beauty · Takashimaya', word: 'rất là xinh', len: 11, italic: true, anim: 'smear', dir: 1, front: true},
 ];
 const featAt = (t: number) => FEAT.some((x) => t >= x.a - 0.12 && t <= x.b + 0.1);
@@ -339,7 +340,7 @@ export const Bl: React.FC<{safe?: boolean}> = ({safe}) => {
         <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(14,10,7,.62) 0%, rgba(14,10,7,.5) 15%, rgba(14,10,7,.22) 26%, rgba(14,10,7,0) 34%)'}} />
         {FEAT.map((x, i) => x.bg ? <BgLayer key={i} x={x} i={i} /> : null)}
         {FEAT.map((x, i) => x.front ? null : <FeatBlock key={i} x={x} id={`ft${i}`} />)}
-        <OffthreadVideo src={staticFile('bblush/person.webm')} muted transparent style={{position: 'absolute', inset: 0, width: 1080, height: 1920}} />
+        {f < S(35) && <OffthreadVideo src={staticFile('bblush/person.webm')} muted transparent style={{position: 'absolute', inset: 0, width: 1080, height: 1920}} />}
         {FEAT.map((x, i) => x.front ? <FeatBlock key={i} x={x} id={`ft${i}`} /> : null)}
       </AbsoluteFill>
       <Insert1 />

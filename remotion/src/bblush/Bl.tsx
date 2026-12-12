@@ -128,6 +128,49 @@ const FeatBlock: React.FC<{x: Feat; id: string}> = ({x, id}) => {
   );
 };
 
+
+// ---------- số + tên màu bám theo từng ô phấn (Outdoor Blush) ----------
+type KF = [number, number, number][]; // [giây, x, y]
+type Sw = {n: string; name: string; at: number; until: number; kf: KF; dy?: number};
+const SW: Sw[] = [
+  {n: '32', name: 'Rose Meadow', at: 13.1, until: 14.9, kf: [[12.9, 265, 650], [13.3, 285, 560], [14.0, 225, 570], [14.8, 280, 570]]},
+  {n: '40', name: 'Peach Tree', at: 13.3, until: 14.9, kf: [[12.9, 645, 640], [13.3, 675, 555], [14.0, 620, 550], [14.8, 645, 480]]},
+  {n: '66', name: 'Earthy Rose', at: 13.5, until: 14.9, dy: -40, kf: [[12.9, 280, 1520], [13.3, 350, 1490], [14.0, 375, 1430], [14.8, 460, 1430]]},
+  {n: '93', name: 'Russet Leaves', at: 13.7, until: 14.9, dy: -40, kf: [[12.9, 585, 1490], [13.3, 635, 1460], [14.0, 660, 1420], [14.8, 725, 1490]]},
+  {n: '66', name: 'Earthy Rose', at: 22.15, until: 23.35, kf: [[22.0, 540, 1020], [22.2, 560, 1020], [23.0, 675, 1020], [23.4, 720, 1020]]},
+  {n: '93', name: 'Russet Leaves', at: 22.45, until: 23.35, kf: [[22.0, 750, 1300], [22.2, 770, 1300], [23.0, 850, 1300], [23.4, 890, 1300]]},
+];
+const kfAt = (kf: KF, t: number) => {
+  if (t <= kf[0][0]) return [kf[0][1], kf[0][2]];
+  for (let i = 0; i < kf.length - 1; i++) {
+    const [t0, x0, y0] = kf[i], [t1, x1, y1] = kf[i + 1];
+    if (t <= t1) { const u = Easing.inOut(Easing.sin)((t - t0) / (t1 - t0)); return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u]; }
+  }
+  const l = kf[kf.length - 1]; return [l[1], l[2]];
+};
+const Swatch: React.FC<{w: Sw}> = ({w}) => {
+  const f = useCurrentFrame();
+  const A = S(w.at), B = S(w.until);
+  if (f < A - 1 || f > B + 1) return null;
+  const t = f / FPS;
+  const [x, y0] = kfAt(w.kf, t);
+  const y = y0 + (w.dy ?? 0);
+  const p = ip(f, A, A + 10, 0, 1, Easing.out(Easing.exp));
+  const q = ip(f, B - 7, B, 0, 1, Easing.in(Easing.quad));
+  const nm = ip(f, A + 4, A + 16);
+  // giữ trong vùng an toàn (tâm 150px tính từ mép)
+  const cx = Math.max(70 + 110, Math.min(890 - 110, x));
+  const cy = Math.min(1535 - 60, y);
+  return (
+    <div style={{position: 'absolute', left: cx, top: cy, transform: `translate(-50%, -50%) scale(${(0.88 + 0.12 * p) * (1 - q * 0.06)})`, opacity: Math.min(1, p * 1.5) * (1 - q), filter: `blur(${(1 - p) * 8 + q * 8}px)`,
+      display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '10px 20px 12px', borderRadius: 22, background: 'rgba(20,14,10,.56)', border: `1.5px solid ${HONEY}`, boxShadow: '0 10px 26px rgba(0,0,0,.35)', whiteSpace: 'nowrap'}}>
+      <div style={{fontFamily: SERIF, fontWeight: 500, fontSize: 56, lineHeight: 1, color: CREAM, fontVariantNumeric: 'lining-nums', letterSpacing: '-0.02em'}}>{w.n}</div>
+      <div style={{width: 40 * nm, height: 1.5, background: HONEY, margin: '7px 0 6px'}} />
+      <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 20, letterSpacing: `${0.2 - nm * 0.08}em`, color: HONEY, textTransform: 'uppercase', opacity: nm, transform: `translateY(${(1 - nm) * 6}px)`}}>{w.name}</div>
+    </div>
+  );
+};
+
 // ---------- nền thay trong suốt (chỉ phủ nửa trên, iris mở từ đầu) ----------
 const BgLayer: React.FC<{x: Feat; i: number}> = ({x, i}) => {
   const f = useCurrentFrame();
@@ -343,6 +386,7 @@ export const Bl: React.FC<{safe?: boolean}> = ({safe}) => {
         {f < S(35) && <OffthreadVideo src={staticFile('bblush/person.webm')} muted transparent style={{position: 'absolute', inset: 0, width: 1080, height: 1920}} />}
         {FEAT.map((x, i) => x.front ? <FeatBlock key={i} x={x} id={`ft${i}`} /> : null)}
       </AbsoluteFill>
+      {SW.map((w, i) => <Swatch key={i} w={w} />)}
       <Insert1 />
       <Insert2 />
       <Subs />

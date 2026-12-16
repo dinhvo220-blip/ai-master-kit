@@ -211,3 +211,8 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Đầu người cao nhiều cảnh (đỉnh tóc y≈260–660, mặt to tới y≈1200) → khối chữ neo đáy y=1392 trên áo đen, phụ đề top 1418; danh sách 4 quầy dời xuống dải phụ đề (đáy 1528) và ẩn phụ đề trong lúc hiện.
 - Không khí Noel: tuyết rơi (46 bông, random() theo frame, opacity .35–.75), sao 4 cánh vàng lấp lánh quanh chữ "cây thông tươi", kicker giãn chữ + gạch vàng vẽ ra. Mũi tên "→" không có trong Noto Serif Display → dùng chữ "đến".
 - Whisper: "đôi đôi/Dragon" = Darren, "cái hông tươi" = cây thông tươi, "nút ho 50 e-mail" = nước hoa 50ml, "Gucci Grand Salon nguyện 7" = Gucci Crescent Mall quận 7, "Resson Mall vùng 7" = Crescent Mall Q.7, "Takasimeya" = Takashimaya, "chân chơi gì" = chần chừ gì, "Rin" = rinh, "u đại" = ưu đãi.
+
+## Bvlgari Takashimaya – trang trí cây thông Noel (16/12/2026)
+- Clip Darren đã dựng sẵn trong CapCut (29.8 s, sticker "BVLGARI Takashimaya" 5.3–8.6 s, chuyển cảnh light leak 20.2–21 s) → chỉ thêm chữ, không cắt, không tách nền. Code `remotion/src/bvtree/Tr.tsx` (comp `Tr`/`TrSafe`, dựa trên thong/Th.tsx), phụ đề `scripts/data_bvtree.py`, still `node stills_bvtree.mjs ...`, render `render_bvtree.sh` (~4 phút), trộn `scripts/mix_bvtree.py` rồi loudnorm -14.
+- **Darren dặn: KHÔNG hiệu ứng tuyết rơi** (đã bỏ Snow). Khối chữ ở vùng trần phía trên đầu (top 262) + lớp tối mềm chỉ hiện khi có chữ; phụ đề top 1418 trên quầy/hộp ornament. Không đặt chữ trong lúc sticker CapCut hiện.
+- Ưu đãi: 17–20/12, hoá đơn 4 triệu tặng 1 cây thông Noel, khách tự tay thiết kế cây, số lượng có hạn. Whisper: "có giá hạn" = có giới hạn, "nhanh chừng" = nhanh chân.

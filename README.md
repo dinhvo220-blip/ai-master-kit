@@ -224,3 +224,4 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Ảnh chính hãng lấy bằng cloud browser: chụp element/region scale 2–3 (file ở /tmp/claude-tool-results). penhaligons.com (ảnh chai + ảnh still life may đo), acquadiparma.com, burberry.com (prod page). Không dùng ảnh campaign có người mẫu/người nổi tiếng.
 - Clip quay cận, mặt y≈250–950 → không đặt gì ở dải tiêu đề; headline ở ngực y≈1000–1250, phụ đề y≈1370.
 - Whisper medium ảo "Hãy đăng ký kênh…" đoạn 45–75 s → chạy lại riêng đoạn đó không prompt.
+- XUẤT FILE CUỐI (Darren 19/12 – bản đầu bị lỗi hình lặp dải khi xem trên iPhone): luôn mux với `-profile:v high -level 4.2 -g 30 -keyint_min 30 -sc_threshold 0 -maxrate 12M -bufsize 24M -tag:v avc1 -movflags +faststart` (keyframe mỗi 1 s). Không dùng GOP mặc định 250.

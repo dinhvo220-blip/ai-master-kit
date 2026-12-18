@@ -216,3 +216,11 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Clip Darren đã dựng sẵn trong CapCut (29.8 s, sticker "BVLGARI Takashimaya" 5.3–8.6 s, chuyển cảnh light leak 20.2–21 s) → chỉ thêm chữ, không cắt, không tách nền. Code `remotion/src/bvtree/Tr.tsx` (comp `Tr`/`TrSafe`, dựa trên thong/Th.tsx), phụ đề `scripts/data_bvtree.py`, still `node stills_bvtree.mjs ...`, render `render_bvtree.sh` (~4 phút), trộn `scripts/mix_bvtree.py` rồi loudnorm -14.
 - **Darren dặn: KHÔNG hiệu ứng tuyết rơi** (đã bỏ Snow). Khối chữ ở vùng trần phía trên đầu (top 262) + lớp tối mềm chỉ hiện khi có chữ; phụ đề top 1418 trên quầy/hộp ornament. Không đặt chữ trong lúc sticker CapCut hiện.
 - Ưu đãi: 17–20/12, hoá đơn 4 triệu tặng 1 cây thông Noel, khách tự tay thiết kế cây, số lượng có hạn. Whisper: "có giá hạn" = có giới hạn, "nhanh chừng" = nhanh chân.
+
+## Dynamic Text Overlay – review 3 chai (19/12/2026)
+- Code: `remotion/src/dto/Dto.tsx` + `index.ts` (comp `Dto3Chai`), dữ liệu `scripts/data_3chai.py` (lời đã sửa + căn từ + beat plan), trộn `scripts/mix_3chai.py`, render `render_dto.sh` (3 phần ≤1230 frame, chạy nền), still `node stills_dto.mjs ...` (scale 1).
+- Chuẩn Darren: Pop-up (mở đầu, headline lò xo + thanh swipe) → Word-by-word (phụ đề 1 dòng ≤28 ký tự, từng từ hiện đúng timestamp: mờ→nét + nhích lên 5 frame) → Highlight Swipe (thanh màu brand quét trái→phải sau từ khóa, chữ đổi màu khi thanh >45%). Tỉ lệ 70/20/10; headline hiện thì ẩn phụ đề.
+- PiP: clip thu về khung 360x640 góc trên-trái (bo 28, viền trắng), thẻ ảnh chính hãng bên phải, kicker + tiêu đề serif + chip highlight ở dưới; vào 13 frame / ra 11 frame; ≥10 s giữa 2 lần.
+- Ảnh chính hãng lấy bằng cloud browser: chụp element/region scale 2–3 (file ở /tmp/claude-tool-results). penhaligons.com (ảnh chai + ảnh still life may đo), acquadiparma.com, burberry.com (prod page). Không dùng ảnh campaign có người mẫu/người nổi tiếng.
+- Clip quay cận, mặt y≈250–950 → không đặt gì ở dải tiêu đề; headline ở ngực y≈1000–1250, phụ đề y≈1370.
+- Whisper medium ảo "Hãy đăng ký kênh…" đoạn 45–75 s → chạy lại riêng đoạn đó không prompt.

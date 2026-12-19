@@ -18,6 +18,7 @@ const PAL: Record<Sec, {bar: string; ink: string; acc: string; soft: string}> = 
 };
 const IN = Easing.bezier(0.16, 1, 0.3, 1);
 const OUTE = Easing.bezier(0.7, 0, 0.84, 0);
+const bl = (x: number) => (x > 0.05 ? `blur(${x.toFixed(2)}px)` : 'none');
 const cl = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 
 let serifLoaded = false;
@@ -63,7 +64,7 @@ const SwipeWord: React.FC<{w: W; f: number; sec: Sec; size: number; prevK: boole
   const bar = w.k ? interpolate(f, [t0 + 1, t0 + 8], [0, 1], {...cl, easing: Easing.bezier(0.65, 0, 0.35, 1)}) : 0;
   const onBar = bar > 0.45;
   return (
-    <span style={{position: 'relative', display: 'inline-block', opacity: ap, transform: `translateY(${(1 - ap) * 16}px)`, filter: `blur(${(1 - ap) * 6}px)`, padding: w.k ? '0 0.12em' : 0, marginLeft: w.k && prevK ? '-0.3em' : 0}}>
+    <span style={{position: 'relative', display: 'inline-block', opacity: ap, transform: `translateY(${(1 - ap) * 16}px)`, filter: bl((1 - ap) * 6), padding: w.k ? '0 0.12em' : 0, marginLeft: w.k && prevK ? '-0.3em' : 0}}>
       {w.k ? <span style={{position: 'absolute', left: prevK ? 0 : '-0.04em', right: nextK ? '-0.32em' : '-0.04em', top: '0.12em', bottom: '0.02em', background: pal.bar, borderRadius: 10, transform: `scaleX(${bar}) skewX(-6deg)`, transformOrigin: 'left center', boxShadow: '0 6px 18px rgba(0,0,0,.25)'}} /> : null}
       <span style={{position: 'relative', color: onBar ? pal.ink : '#fff', WebkitTextStroke: onBar ? '0px transparent' : `${size * 0.14}px rgba(18,12,8,.88)`, paintOrder: 'stroke fill'}}>{w.t}</span>
     </span>
@@ -80,7 +81,7 @@ const Subtitle: React.FC<{d: D; f: number; top: number}> = ({d, f, top}) => {
   const size = Math.min(64, 780 / (0.64 * txt.length + 0.9));
   const out = interpolate(f, [sb.e * FPS - 4, sb.e * FPS], [1, 0], cl);
   return (
-    <div style={{position: 'absolute', left: SAFE.l, right: SAFE.r, top, height: 120, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: out, filter: `blur(${(1 - out) * 6}px)`}}>
+    <div style={{position: 'absolute', left: SAFE.l, right: SAFE.r, top, height: 120, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: out, filter: bl((1 - out) * 6)}}>
       <div style={{fontFamily: SANS, fontWeight: 800, fontSize: size, whiteSpace: 'nowrap', letterSpacing: '-0.01em', textShadow: '0 4px 18px rgba(0,0,0,.35)', display: 'flex', gap: size * 0.26}}>
         {sb.w.map((w, i) => <SwipeWord key={i} w={w} f={f} sec={sb.sec} size={size} prevK={i > 0 && !!sb.w[i - 1].k && !!w.k} nextK={i < sb.w.length - 1 && !!sb.w[i + 1].k && !!w.k} />)}
       </div>
@@ -94,7 +95,7 @@ const Headline: React.FC<{h: Head; f: number}> = ({h, f}) => {
   const s0 = h.s * FPS; const e0 = h.e * FPS;
   if (f < s0 - 1 || f > e0) return null;
   const ex = interpolate(f, [e0 - 8, e0], [0, 1], {...cl, easing: OUTE});
-  const line = (i: number) => {const v = popS(f, s0 + i * 4); return {opacity: Math.min(1, v * 1.4) * (1 - ex), transform: `scale(${0.55 + 0.45 * v + ex * 0.06})`, filter: `blur(${(1 - Math.min(1, v)) * 8 + ex * 10}px)`};};
+  const line = (i: number) => {const v = popS(f, s0 + i * 4); return {opacity: Math.min(1, v * 1.4) * (1 - ex), transform: `scale(${0.55 + 0.45 * v + ex * 0.06})`, filter: bl((1 - Math.min(1, v)) * 8 + ex * 10)};};
   const pal = PAL[h.sec || 'gold'];
   const drift = interpolate(f, [s0, e0], [0, 1]);
   const glow = 'drop-shadow(0 6px 26px rgba(0,0,0,.45))';
@@ -142,12 +143,12 @@ const PipScene: React.FC<{pp: Pip; p: number; f: number}> = ({pp, p, f}) => {
   return (
     <AbsoluteFill style={{opacity: p}}>
       <AbsoluteFill style={{background: pal.soft}} />
-      <Img src={staticFile('dto/img/' + imgs[0])} style={{position: 'absolute', inset: -80, width: 1240, height: 2080, objectFit: 'cover', filter: 'blur(46px) saturate(1.1)', opacity: 0.45, transform: `scale(${k})`}} />
+      <Img src={staticFile('dto/img/bg_' + imgs[0])} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, opacity: 0.45, transform: `scale(${1 + (k - 1) * 0.5})`}} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.55) 60%, rgba(255,255,255,.3))'}} />
       {imgs.map((im, i) => {
         const ci = interpolate(f, [s0 + 3 + i * 5, s0 + 16 + i * 5], [0, 1], {...cl, easing: IN});
         return (
-          <div key={i} style={{position: 'absolute', left: cx, top: PIP_R.y + i * (ch + 16), width: cw, height: ch, borderRadius: 26, overflow: 'hidden', background: '#fff', boxShadow: '0 24px 60px rgba(40,25,10,.22)', opacity: ci, transform: `translateX(${(1 - ci) * 70}px)`, filter: `blur(${(1 - ci) * 10}px)`}}>
+          <div key={i} style={{position: 'absolute', left: cx, top: PIP_R.y + i * (ch + 16), width: cw, height: ch, borderRadius: 26, overflow: 'hidden', background: '#fff', boxShadow: '0 24px 60px rgba(40,25,10,.22)', opacity: ci, transform: `translateX(${(1 - ci) * 70}px)`, filter: bl((1 - ci) * 10)}}>
             <Img src={staticFile('dto/img/' + im)} style={{width: '100%', height: '100%', objectFit: pp.fit === 'cover' ? 'cover' : 'contain', transform: `scale(${k * (pp.fit === 'cover' ? 1.02 : pp.fit === 'trio' ? 1.55 : 0.96)})`}} />
             {/* vệt sáng quét qua thẻ */}
             <div style={{position: 'absolute', top: -40, bottom: -40, width: 90, left: interpolate(f, [s0 + 14 + i * 5, s0 + 32 + i * 5], [-140, cw + 60], cl), background: 'linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent)', transform: 'skewX(-20deg)'}} />
@@ -160,7 +161,7 @@ const PipScene: React.FC<{pp: Pip; p: number; f: number}> = ({pp, p, f}) => {
           <span style={{width: 46, height: 2, background: pal.acc}} />
           <span style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: '0.2em', textTransform: 'uppercase', color: pal.acc}}>{pp.kicker}</span>
         </div>
-        <div style={{opacity: info(1), transform: `translateY(${(1 - info(1)) * 24}px)`, filter: `blur(${(1 - info(1)) * 8}px)`, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: Math.min(104, 780 / (0.53 * pp.title.length)), whiteSpace: 'nowrap', color: '#1E1712', lineHeight: 1.1, marginTop: 4}}>{pp.title}</div>
+        <div style={{opacity: info(1), transform: `translateY(${(1 - info(1)) * 24}px)`, filter: bl((1 - info(1)) * 8), fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: Math.min(104, 780 / (0.53 * pp.title.length)), whiteSpace: 'nowrap', color: '#1E1712', lineHeight: 1.1, marginTop: 4}}>{pp.title}</div>
         <div style={{display: 'flex', gap: 14, marginTop: 18, flexWrap: 'nowrap'}}>
           {pp.chips.map((c, i) => {
             const at = pp.chipAt ? pp.chipAt[i] * FPS : s0 + 18 + i * 6;
@@ -185,7 +186,7 @@ export const Dto: React.FC<{d: D}> = ({d}) => {
   const t = f / FPS;
   const {p, cur} = pipP(f, d.pips);
   // camera: Ken Burns chậm + nhịp phóng nhẹ theo câu
-  const kb = 1.0 + 0.035 * ((t % 9) / 9);
+  const kb = 1.0 + 0.0175 * (1 - Math.cos((2 * Math.PI * t) / 14)); // dao động mượt, không nhảy
   const ease = (x: number) => x * x * (3 - 2 * x);
   const k = 1 + (kb - 1) * (1 - p);
   const vx = PIP_R.x * ease(p); const vy = PIP_R.y * ease(p);

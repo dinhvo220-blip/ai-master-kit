@@ -226,3 +226,11 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Whisper medium ảo "Hãy đăng ký kênh…" đoạn 45–75 s → chạy lại riêng đoạn đó không prompt.
 - XUẤT FILE CUỐI (Darren 19/12 – bản đầu bị lỗi hình lặp dải khi xem trên iPhone): luôn mux với `-profile:v high -level 4.2 -g 30 -keyint_min 30 -sc_threshold 0 -maxrate 12M -bufsize 24M -tag:v avc1 -movflags +faststart` (keyframe mỗi 1 s). Không dùng GOP mặc định 250.
 - LỖI GIẬT/LẶP DẢI (19/12): Chrome render đôi khi sinh khung lỗi (ảnh lặp thành nhiều dải) ở cảnh có ảnh lớn + CSS `filter: blur(46px)` + nhiều lớp transform. Cách tránh: (1) làm mờ ảnh nền TRƯỚC bằng PIL (`bg_*.jpg`), không blur CSS ảnh full màn; (2) `filter` = 'none' khi blur ≈ 0 (helper `bl()`); (3) render `--gl=swangle`; (4) SAU MỖI RENDER chạy `python3 scripts/glitch_scan.py video.mp4` – khung nào lỗi thì render lại riêng đoạn đó `--concurrency=1` và ghép bằng trim/concat. (5) Ken Burns phải dao động mượt (cos), không dùng `t % N` (nhảy zoom mỗi N giây).
+
+## Burberry Kisses Liquid Matte – 3 màu đỏ 97 / 118 / 108 (23/12/2026)
+- 1 clip iPhone 63 s → cắt lặng còn 54 s + màn kết 2 s. `scripts/build_bbkiss.py <clip>` làm hết: dò lặng (-30 dB, 0.3 s), dựng base, ánh xạ phụ đề viết tay từ mốc NGUỒN sang base, bám 3 vệt son → `src/bbkiss/data.json`. Code `remotion/src/bbkiss/Bk.tsx` (comp `Bk`/`BkSafe`), still `stills_bbkiss.mjs`, render `render_bbkiss.sh` (~9 phút, 1 lần), trộn `scripts/mix_bbkiss.py`.
+- Clip quay cận, tay + son che nửa trên → MỌI chữ nằm trên ngực áo đen (y 1120–1500), căn giữa x=540, không tách nền. Thẻ mã màu: kicker "Màu 01/03" + số serif 196 + tên màu trên thanh đỏ swipe.
+- Nhãn mã màu bám vệt son: tách màu HSV + connected components từng khung (đủ 3 vệt 70/70 khung), làm mượt 5 khung – tốt hơn matchTemplate khi vệt màu đậm trên da. Trong đoạn này tắt camera zoom để nhãn khớp.
+- PiP: dùng chính khung cận vệt son trong clip làm ảnh lớn, không cần ảnh ngoài.
+- Remotion xuất ma trận bt601 (bt470bg) → bước mux đổi sang bt709 để màu son không lệch khi đăng.
+- Whisper: "đỏ kem đất" = đỏ cam đất, "thiên kem" = thiên cam, "full mode" = full môi, "bán rất tốt" = bám rất tốt, "ba bài hồi / 3 vay" = 3 vial nước hoa, "mùa lấy họ" = mùa lễ hội.

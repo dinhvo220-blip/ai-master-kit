@@ -1,0 +1,3 @@
+#!/bin/sh
+# mux_709.sh video_remotion.mp4 mix.wav out.mp4 – Remotion xuất yuvj420p FULL range bt601 -> đổi sang bt709 limited, màu khớp clip gốc
+ffmpeg -v error -y -i "$1" -i "$2" -map 0:v -map 1:a -vf "scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709" -af "volume=1dB,alimiter=limit=0.89:level=false" -c:v libx264 -preset fast -crf 18 -profile:v high -level 4.2 -g 30 -keyint_min 30 -sc_threshold 0 -maxrate 12M -bufsize 24M -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -tag:v avc1 -c:a aac -b:a 192k -ar 44100 -movflags +faststart "$3"

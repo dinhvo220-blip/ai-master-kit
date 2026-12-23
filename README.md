@@ -232,5 +232,5 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - Clip quay cận, tay + son che nửa trên → MỌI chữ nằm trên ngực áo đen (y 1120–1500), căn giữa x=540, không tách nền. Thẻ mã màu: kicker "Màu 01/03" + số serif 196 + tên màu trên thanh đỏ swipe.
 - Nhãn mã màu bám vệt son: tách màu HSV + connected components từng khung (đủ 3 vệt 70/70 khung), làm mượt 5 khung – tốt hơn matchTemplate khi vệt màu đậm trên da. Trong đoạn này tắt camera zoom để nhãn khớp.
 - PiP: dùng chính khung cận vệt son trong clip làm ảnh lớn, không cần ảnh ngoài.
-- Remotion xuất ma trận bt601 (bt470bg) → bước mux đổi sang bt709 để màu son không lệch khi đăng.
+- Remotion xuất yuvj420p FULL range + bt601 (ffprobe: pc, bt470bg) → luôn mux bằng `scripts/mux_709.sh` (in_range=pc!) để màu son khớp clip gốc; kiểm bằng so RGB vài điểm với base.
 - Whisper: "đỏ kem đất" = đỏ cam đất, "thiên kem" = thiên cam, "full mode" = full môi, "bán rất tốt" = bám rất tốt, "ba bài hồi / 3 vay" = 3 vial nước hoa, "mùa lấy họ" = mùa lễ hội.

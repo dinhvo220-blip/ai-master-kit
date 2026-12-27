@@ -234,3 +234,8 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - PiP: dùng chính khung cận vệt son trong clip làm ảnh lớn, không cần ảnh ngoài.
 - Remotion xuất yuvj420p FULL range + bt601 (ffprobe: pc, bt470bg) → luôn mux bằng `scripts/mux_709.sh` (in_range=pc!) để màu son khớp clip gốc; kiểm bằng so RGB vài điểm với base.
 - Whisper: "đỏ kem đất" = đỏ cam đất, "thiên kem" = thiên cam, "full mode" = full môi, "bán rất tốt" = bám rất tốt, "ba bài hồi / 3 vay" = 3 vial nước hoa, "mùa lấy họ" = mùa lễ hội.
+
+## Burberry Hero khắc tên + ưu đãi cuối năm (27/12/2026)
+- 1 clip iPhone 68 s → 32 s + màn kết giữ thêm 1 s. `scripts/build_bbhero.py <clip>`: bảng R = (mốc hình, mốc tiếng, độ dài) nên ĐẢO được hook lên đầu và chèn hình cận chai (38.8 s) dưới lời "khắc hoàn toàn bằng tay" (39.8 s) khi mặt bị chai che, không lộ lệch môi. Code `remotion/src/bbhero/Bh.tsx` (dựa trên bbkiss), still `stills_bbhero.mjs`, render `render_bbhero.sh` (~5 phút), trộn `scripts/mix_bbhero.py`.
+- Chai + son cầm ngang ngực → chữ + phụ đề ở dải trần (top 246–262), riêng lúc cận chai chữ xuống dưới (y 1225–1530). Thanh highlight nâu hổ phách #8A4518 theo màu chai.
+- Whisper: "như xong thì" = như son thì, "3 vnd" = 3 vial, "contact BI" = contact BA, "lạc đoàn đoàn" = là Darren. Chưa chắc: "tặng hay/hai mini size" → phụ đề chỉ ghi "mini size".

@@ -239,3 +239,8 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - 1 clip iPhone 68 s → 32 s + màn kết giữ thêm 1 s. `scripts/build_bbhero.py <clip>`: bảng R = (mốc hình, mốc tiếng, độ dài) nên ĐẢO được hook lên đầu và chèn hình cận chai (38.8 s) dưới lời "khắc hoàn toàn bằng tay" (39.8 s) khi mặt bị chai che, không lộ lệch môi. Code `remotion/src/bbhero/Bh.tsx` (dựa trên bbkiss), still `stills_bbhero.mjs`, render `render_bbhero.sh` (~5 phút), trộn `scripts/mix_bbhero.py`.
 - Chai + son cầm ngang ngực → chữ + phụ đề ở dải trần (top 246–262), riêng lúc cận chai chữ xuống dưới (y 1225–1530). Thanh highlight nâu hổ phách #8A4518 theo màu chai.
 - Whisper: "như xong thì" = như son thì, "3 vnd" = 3 vial, "contact BI" = contact BA, "lạc đoàn đoàn" = là Darren. Chưa chắc: "tặng hay/hai mini size" → phụ đề chỉ ghi "mini size".
+
+## Burberry 4 mini size quà tặng (28/12/2026)
+- 6 clip DJI (98 s) → cắt còn 71.6 s + màn kết 2 s. Cắt `scripts/build_bbmini.py`, phụ đề viết tay `scripts/data_bbmini.py`, code `remotion/src/bbmini/Mini.tsx` (dựa trên bbhero), still `stills_bbmini.mjs`, render `render_bbmini.sh` (2 phần ~8 phút), trộn `scripts/mix_bbmini.py`, mux `mux_709.sh`.
+- Chai/hộp cầm ngang mặt → mọi chữ ở ngực áo đen (y 1225–1535), căn giữa x=540. Thẻ `Prod`: số thứ tự + tên serif + nốt hương hiện theo lời, màu nhấn theo từng chai. PiP: lưới 4 chai cắt từ chính clip.
+- Whisper: "Herbafilm" = Her Parfum, "ADT/Edity" = EDT, "God There's" = Goddess, "Bowery Hero" = Burberry Hero, "gia thuộc" = da thuộc, "contact me" = contact BA. Chưa chắc: câu "Mô Phật… cướp" ở clip 1 (thay bằng nhãn "Ôm quà chạy luôn!").

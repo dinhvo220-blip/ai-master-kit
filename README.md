@@ -244,3 +244,6 @@ Model tách nền: rembg tự tải u2net_human_seg (~176MB) vào ~/.rembg/model
 - 6 clip DJI (98 s) → cắt còn 71.6 s + màn kết 2 s. Cắt `scripts/build_bbmini.py`, phụ đề viết tay `scripts/data_bbmini.py`, code `remotion/src/bbmini/Mini.tsx` (dựa trên bbhero), still `stills_bbmini.mjs`, render `render_bbmini.sh` (2 phần ~8 phút), trộn `scripts/mix_bbmini.py`, mux `mux_709.sh`.
 - Chai/hộp cầm ngang mặt → mọi chữ ở ngực áo đen (y 1225–1535), căn giữa x=540. Thẻ `Prod`: số thứ tự + tên serif + nốt hương hiện theo lời, màu nhấn theo từng chai. PiP: lưới 4 chai cắt từ chính clip.
 - Whisper: "Herbafilm" = Her Parfum, "ADT/Edity" = EDT, "God There's" = Goddess, "Bowery Hero" = Burberry Hero, "gia thuộc" = da thuộc, "contact me" = contact BA. Chưa chắc: câu "Mô Phật… cướp" ở clip 1 (thay bằng nhãn "Ôm quà chạy luôn!").
+
+## Vlog lồng tiếng theo 5 ý (1/1/2027)
+- `scripts/vlog_5y.py`: dựng nhanh không cần Remotion (~2 phút): cắt khoảng lặng, punch in, chèn B-roll từ chính clip, phụ đề tối đa 6 chữ tô vàng 1 cụm từ trong vùng an toàn. Sửa CUTS, S (hình), P (punch in), C (phụ đề).
